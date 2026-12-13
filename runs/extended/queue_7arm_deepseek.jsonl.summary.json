@@ -1,0 +1,17 @@
+{
+  "domain": "queue",
+  "provider": "deepseek-v4p1-flash",
+  "j_naive": 1481.1218821725615,
+  "j_static_hill": 2589.784737312163,
+  "j_linear_moat": 6768.075550349459,
+  "j_pulsing": 6768.075550349459,
+  "j_oracle": 19076.161727106934,
+  "completed_new_chains": 8,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "total_calls": 432,
+  "total_prompt_tokens": 1227901,
+  "total_completion_tokens": 158869,
+  "wall_time_s": 154.69
+}

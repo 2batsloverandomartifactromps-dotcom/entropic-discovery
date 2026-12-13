@@ -1,0 +1,17 @@
+{
+  "provider": "gpt-6.3-astra",
+  "j_naive": 6620.148121435823,
+  "j_static_hill": 12670.23094262768,
+  "j_linear_moat": 21640.21839093545,
+  "j_pulsing": 24152.51175939731,
+  "j_oracle": 36210.93109412823,
+  "completed_new_chains": 8,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "quota_start_pct": 17.0,
+  "quota_end_pct": 18.0,
+  "quota_delta_pct": 1.0,
+  "calls_made": 192,
+  "wall_time_s": 661.89
+}

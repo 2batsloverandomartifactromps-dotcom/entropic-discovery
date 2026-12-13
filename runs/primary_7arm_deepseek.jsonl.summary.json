@@ -1,0 +1,16 @@
+{
+  "provider": "deepseek-v4p1-flash",
+  "j_naive": 6620.148121435823,
+  "j_static_hill": 12670.23094262768,
+  "j_linear_moat": 21640.21839093545,
+  "j_pulsing": 24152.51175939731,
+  "j_oracle": 36210.93109412823,
+  "completed_new_chains": 35,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "total_calls": 2520,
+  "total_prompt_tokens": 7026520,
+  "total_completion_tokens": 994716,
+  "wall_time_s": 242.33
+}

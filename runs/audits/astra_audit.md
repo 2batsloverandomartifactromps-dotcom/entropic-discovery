@@ -1,0 +1,13 @@
+1. **P1 — The regime-discovery tier is bypassable** (`env.py:216–237,269–272,408–470`). A regime-blind policy charging 60 every sixth tick, 37 otherwise, and ordering 30 except on tick 119 achieves **$52,416 (123.3% fitness)** against the $43,888 oracle on the default validation suite. The asymmetric anchor makes periodic manipulation sufficient to outperform the supposedly privileged controller. Fitness cannot establish regime discovery.
+
+2. **P1 — Validation observations leak into I=0** (`harness.py:203–225,53–60`). Full validation and behavioral probes run before the nominal sanity-only check. Their exception messages enter `TURN_PACKET` verbatim. I verified that raising `ValueError(obs["last_sold"])` on tick 1 exposes locked-validation sales in the closed arm. Aggregate profit and fitness fields remain hidden, but validation-dependent feedback violates isolation.
+
+3. **P1 — Execution validity is treatment-dependent** (`harness.py:62–87,114–125`). Only E=0/I=0 receives the additional sanity check. Only E=1 performs a fresh rollout capable of vetoing an otherwise accepted candidate, suppressing its ratchet feedback and reverting the active policy. Thus E changes selection pressure alongside information availability. Apply identical validity checks across arms.
+
+4. **P1 — Policy state can persist across episodes** (`env.py:169,306–308`, `harness.py:205–208`, `hygiene.py:247–276`). Resetting `mem` leaves the compiled function’s attributes and mutable helper defaults intact. Candidates can accumulate validation history across episodes and communicate it into subsequent probes or telemetry. The advertised per-episode memory boundary is unenforced.
+
+5. **P2 — Static hill calibration is incorrect** (`env.py:368–389`). The calibrated static optimum is $12,801 (15.0% fitness), outside the documented $16.5–18k range. Its grid optimum hits both upper bounds. I measured $13,230 at price 34 and base stock 96, outside the search grid. The claimed plateau is unverified.
+
+6. **P2 — Turn-zero telemetry is confounded with I** (`harness.py:145,154–162`). Seeding telemetry with `arm.num` gives arms 5 and 6 different initial evidence even under matched seeds and identical baseline policies. Subsequent invalid proposals further desynchronize draws. Use seed-and-turn-indexed common random numbers for paired comparisons.
+
+7. **P3 — SYSTEM_SPEC omits execution and terminal semantics** (`prompts.py:27–38`, `env.py:255,275`, `hygiene.py:223–244`). It omits the 500-iteration loop limit, immediate ordering charge, and zero terminal salvage. These affect feasible policies and optimal final-tick decisions. I found no explicit disclosure of hidden demand or regime parameters.

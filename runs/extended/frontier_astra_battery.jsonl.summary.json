@@ -1,0 +1,18 @@
+{
+  "domain": "battery",
+  "provider": "gpt-6.3-astra",
+  "j_naive": -1337.8584475062846,
+  "j_static_hill": 1392.5559936458258,
+  "j_linear_moat": 1392.5559936458258,
+  "j_pulsing": 1642.5559936458258,
+  "j_oracle": 2671.468010795941,
+  "completed_new_chains": 8,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "quota_start_pct": 19.0,
+  "quota_end_pct": 21.0,
+  "quota_delta_pct": 2.0,
+  "calls_made": 192,
+  "wall_time_s": 628.6
+}

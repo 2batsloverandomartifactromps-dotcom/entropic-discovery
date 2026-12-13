@@ -1,0 +1,17 @@
+{
+  "domain": "battery",
+  "provider": "deepseek-v4p1-flash",
+  "j_naive": -1337.8584475062846,
+  "j_static_hill": 1392.5559936458258,
+  "j_linear_moat": 1392.5559936458258,
+  "j_pulsing": 1642.5559936458258,
+  "j_oracle": 2671.468010795941,
+  "completed_new_chains": 6,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "total_calls": 324,
+  "total_prompt_tokens": 910318,
+  "total_completion_tokens": 126642,
+  "wall_time_s": 105.11
+}

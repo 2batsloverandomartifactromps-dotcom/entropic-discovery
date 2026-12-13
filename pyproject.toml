@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entropic-discovery"
+version = "0.2.0"
+description = "Empirical evaluation of exogenous world entropy vs. internal logit noise and incentive ratchets under compacting agent memory across three hidden-physics control domains."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+    "httpx>=0.27",
+    "fastembed>=0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["entropic_exp*"]

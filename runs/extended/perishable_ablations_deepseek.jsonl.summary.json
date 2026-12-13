@@ -1,0 +1,22 @@
+{
+  "domain": "perishable",
+  "provider": "deepseek-v4p1-flash",
+  "j_naive": 6620.148121435823,
+  "j_static_hill": 12670.23094262768,
+  "j_linear_moat": 21640.21839093545,
+  "j_pulsing": 24152.51175939731,
+  "j_oracle": 36210.93109412823,
+  "completed_new_chains": 0,
+  "failed_chains": [
+    "binary_1bit_ratchet:seed=3:RuntimeError:OpenAICompatProvider(deepseek-v4p1-flash) failed after 5 retries: Client error '412 Precondition Failed' for url 'https://api.fireworks.ai/inference/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412",
+    "noisy_2ep_ratchet:seed=3:RuntimeError:OpenAICompatProvider(deepseek-v4p1-flash) failed after 5 retries: Client error '412 Precondition Failed' for url 'https://api.fireworks.ai/inference/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412",
+    "score_only_no_ratchet:seed=3:RuntimeError:OpenAICompatProvider(deepseek-v4p1-flash) failed after 5 retries: Client error '412 Precondition Failed' for url 'https://api.fireworks.ai/inference/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412",
+    "placebo_entropy:seed=4:RuntimeError:OpenAICompatProvider(deepseek-v4p1-flash) failed after 5 retries: Client error '412 Precondition Failed' for url 'https://api.fireworks.ai/inference/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412"
+  ],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "total_calls": 0,
+  "total_prompt_tokens": 0,
+  "total_completion_tokens": 0,
+  "wall_time_s": 32.95
+}

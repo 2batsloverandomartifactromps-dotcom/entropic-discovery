@@ -1,0 +1,10 @@
+**P1. Prompt fairness (Arms 1–6 vs. Arm 7):**
+In `build_compactor_prompt`, `preserve_anomalies=True` (Arm 7) introduces two confounds beyond anomaly retention: (a) explicit two-section scaffolding with token budgets (`~180`/`~60`) versus unstructured prose in Arms 1–6, and (b) domain-specific salience cues (`"stockouts/spoilage spikes"`, `"BEST POLICY MECHANICS"`, `"parameter/structural effects"`) absent from the control prompt. Gains in Arm 7 are therefore confounded with structured templating and domain hints. Equalize section structure and domain neutrality across both compactor prompts.
+
+**P2. False-positive rejections & feedback leakage:**
+`run_single_trajectory` passes `valid_ast and (eval_metrics is not None) and (cand_beh_vec is not None)` as `valid_syntax` to `step_arm_feedback`. Consequently, an exception in the research-only `probe_grid.compute_behavior_vector` or held-out `evaluate_ground_truth` falsely rejects a valid policy as `INVALID` and leaks `runtime_err_msg` into `turn_packet`—breaking `(E=0, I=0)` isolation (bypassing `check_sanity_tick` and leaving `if eval_metrics is None:` dead code). Banning `try/except`, enforcing the 45-line cap after `ast.unparse()` expansion, and capping generation at `gen_max_tokens=700` further increase false rejections on valid policies.
+
+**P3. Metric logging accuracy (Figures 1–3):**
+- **Lag-2 bug in `mem_cos_sim_prev`:** Comparing `new_summary` against `prev_memory_summary` instead of `memory_summary` computes lag-1 `sim(S2, S1)` at epoch 2, but **lag-2** `sim(S_t, S_{t-2})` for all epochs ≥3, corrupting memory-collapse curves; non-compaction turns also forward-fill stale values.
+- **Invalid-turn bias:** Failed turns impute `beh_dist_10 = 0.0` (depressing diversity while `exact_loop=False`) and substitute `active_policy_profit` into `fitness_pct` (inflating candidate curves under `I=1`).
+- **Duplicate/dropped logs:** Resuming an incomplete chain restarts at turn 1 and appends duplicate `(arm, seed, turn)` JSONL rows; `check_sanity_tick`/`sample_telemetry_slice` failures log stale `ast_msg` in `error_msg`.

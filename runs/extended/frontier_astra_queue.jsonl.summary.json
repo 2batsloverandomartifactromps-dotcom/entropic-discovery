@@ -1,0 +1,18 @@
+{
+  "domain": "queue",
+  "provider": "gpt-6.3-astra",
+  "j_naive": 1481.1218821725615,
+  "j_static_hill": 2589.784737312163,
+  "j_linear_moat": 6768.075550349459,
+  "j_pulsing": 6768.075550349459,
+  "j_oracle": 19076.161727106934,
+  "completed_new_chains": 8,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "quota_start_pct": 18.0,
+  "quota_end_pct": 19.0,
+  "quota_delta_pct": 1.0,
+  "calls_made": 192,
+  "wall_time_s": 547.79
+}
