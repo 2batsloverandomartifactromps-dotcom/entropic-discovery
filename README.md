@@ -1,20 +1,22 @@
-# Entropic Discovery: Exogenous World Entropy vs. Logit Noise & Incentive Ratchets Under Compacting Agent Memory
+# Entropic Discovery & Open-Ended Autonomous Research Harnesses
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Offline Verification](https://img.shields.io/badge/Zero--API_Replay-8%2C250_Turns_Verified-059669.svg)](scripts/verify_all.sh)
+[![Offline Verification](https://img.shields.io/badge/Zero--API_Replay-10%2C554_Turns_%2F_8%2C365_Policies_Verified-059669.svg)](scripts/verify_all.sh)
 
-> **Can internal LLM sampling temperature ($\tau = 1.15$) plus an exact verifier reward replace exogenous world entropy ($\tau = 0.2$ + raw observable shock traces) when an autonomous coding agent operates under periodic memory compaction?**
+> **What does an autonomous AI agent actually need under finite, compacting memory to achieve genuine algorithmic and scientific breakthroughs—without collapsing into dogma, stalling at local hills, or Goodharting proxy benchmarks?**
 >
-> **No.** Across **8,250 logged policy-optimization turns (~9,900 LLM generation & compaction calls)** spanning **3 hidden-physics control domains**, **13 experimental & mechanistic ablation arms**, and **4 model families** (`DeepSeek-V4.1-Flash`, `Gemini 4 Neon`, `Claude Opus 5.5`, and `GPT 6.3 Astra`), verifier-only optimization locks onto a local parametric hill and structurally flatlines—even at $\tau = 1.15$. Genuine algorithmic discovery requires **both** causal, anomaly-indexed exogenous world telemetry ($E = 1$) to break local priors **and** a quantitative payoff signal ($I = 1$) to retain structural breakthroughs across lossy memory compactions.
+> Across **10,554 logged optimization turns (~13,044 LLM calls)** spanning **25 datasets**, **6 hidden-physics & computer-science discovery domains**, **29 experimental & research-harness arms**, and **4 LLM families** (`DeepSeek-V4.1-Flash`, `Gemini 4 Neon`, `Claude Opus 5.5`, and `GPT 6.3 Astra`):
+> 1. **Part I — First-Order Law of Compacting Agents (`8,250` turns, Figures 1–6):** Internal logit temperature ($\tau = 1.15$) + verifier reward fails to replace exogenous world entropy ($\tau = 0.2$ + causal peak-variance anomaly traces). Closed-box compaction calcifies priors and degrades performance below Turn-0 baselines; verifier-only search freezes on local parametric hills (`7.6–17.4` unique ASTs); pairing anomaly-indexed world traces with cardinal payoff feedback wins **9 / 9 `(Domain × Frontier Model)` cells** (`p = 0.00195`, **+30.5 to +56.1 pts**).
+> 2. **Part II — Engineering an Open-Ended Research Harness (`2,304` frontier turns, Figures 7–10):** When no oracle selects anomalies and only a small dev benchmark is visible, standard verifier loops severely Goodhart (`78.6%` Dev $\to$ **`38.8%` OOD**). Combining **Surprise-Driven / Cross-Family Adversarial Falsification**, **Champion-Protected Stepping-Stone Archives**, and **Typed / Non-Parametric Epistemic Memory** (**Omega Cross-Family Research Harness**) eliminates Goodharting and reaches **`95.1% ± 1.5%` true OOD generalization** across Gemini 4 Neon (`95.4%`), Claude Opus 5.5 (`96.9%`), and GPT 6.3 Astra (`93.0%`) (`+56.3` pts over standard loops, $p = 7 \times 10^{-5}$; `+11.0` pts and **5x lower SD** than compute-matched single-model self-play).
 
-For the full statistical breakdown, mathematical environment specifications, 13-arm ablation tables, and discovered Python controllers, see **[`FINDINGS.md`](FINDINGS.md)**.
+For complete mathematical specifications, all 29-arm statistical tables, hypothesis tests, and discovered Python controllers, see **[`FINDINGS.md`](FINDINGS.md)**.
 
 ---
 
-## Quickstart: Zero-API-Key Deterministic Verification (~15 Seconds on CPU)
+## Quickstart: Zero-API-Key Deterministic Verification (~20 Seconds on CPU)
 
-Every trajectory turn logged across all 13 JSONL datasets in [`runs/`](runs/) includes the exact AST-sanitized Python `candidate_code` and `active_policy_code`. Anyone cloning this repository can run the unit & red-team regression suite, **deterministically replay every logged policy from scratch across all three 32-episode validation environments with zero API keys**, and regenerate all six publication figures (`figures/fig1`–`fig6`) and [`runs/comprehensive_report.json`](runs/comprehensive_report.json):
+Every logged turn across all 25 JSONL datasets in [`runs/`](runs/) stores the exact AST-sanitized Python `candidate_code` and `active_policy_code`. Clone and run one command to execute all `16` unit & red-team regression tests, **deterministically replay all `8,365` valid logged policies across all `10,554` turns from scratch on CPU with zero API keys (0 discrepancies)**, and regenerate all **10 publication figures (`figures/fig1`–`fig10`)** and JSON statistical reports:
 
 ```bash
 git clone https://github.com/2batsloverandomartifactromps-dotcom/entropic-discovery.git
@@ -23,49 +25,23 @@ cd entropic-discovery
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
-# Runs pytest suite + exact-match zero-API replay of all 8,250 logged turns + regenerates Figures 1-6
+# Runs 16 pytest tests + exact zero-API replay of all 10,554 turns + regenerates Figures 1-10
 bash scripts/verify_all.sh
 ```
 
 ---
 
-## Key Empirical Findings
+## Part I: Exogenous World Entropy vs. Logit Noise & Incentive Ratchets (Figures 1–6)
 
-### 1. Temperature Is Not Exogenous Entropy (7-Arm Exact-Temperature Factorials Across 3 Domains)
-
-Holding model weights (`deepseek-v4p1-flash`), turn budget, stateless deterministic compaction (`temperature = 0.0` into $\le 250$ tokens every $K = 5$ turns with hard context wipe), and AST code hygiene ($\le 45$ lines, $\le 24$-char identifiers, zero comments/docstrings surviving compaction) strictly constant across $S = 5$ paired seeds per arm (`6,300` calls):
+Held strictly constant across arms: periodic stateless compaction (`temperature = 0.0` into $\le 250$ tokens every $K = 5$ turns with hard context wipe) and strict AST hygiene (`ast.unparse()` stripping all comments/docstrings, $\le 45$ lines, $\le 24$-char identifiers, immutable `math` proxy, zero cross-episode state).
 
 ![Figure 1 — Collapse & Discovery Trajectories](figures/fig1_collapse_discovery_trajectories.png)
 
 ![Figure 2 — White Noise vs. World Friction](figures/fig2_white_noise_vs_world_friction.png)
 
-- **Closed-Box Collapse (`Arms 1 & 2`, $E=0, I=0$):** Without world traces or payoff feedback, repeated 250-token compactions calcify untested priors (lag-1 summary cosine similarity `0.972–0.980`), driving retained policy performance **below** the Turn-0 naive policy in every domain (`-16.6%` / `-22.7%` in Market Pricing, `-35.4%` / `-29.8%` in Microservice Queue Control, `-255.6%` / `-299.5%` in Grid Battery Control).
-- **High-Temperature Verifier Trap (`Arm 4: hightemp_verifier`, $\tau = 1.15, E=0, I=1$):** Raising logit temperature to $\tau = 1.15$ under an exact scalar verifier ratchet fails to cross hidden gradient moats—stalling at **44.3%** best fitness (`10.0` unique AST skeletons) vs. **65.0%** (`26.4` ASTs) for `Arm 6: entropic_discovery` ($\tau = 0.2, E=1, I=1$) and **66.4%** (`31.8` ASTs, single-chain peak **93.5% / \$34,288**) for `Arm 7*: entropic_anomaly_mem` in `PerishableRegimeEnv`, with the same ordering replicated in `QueueCircuitEnv` (`13.9%` vs. `18.9%`) and `BatteryGridEnv` (`58.1%` vs. `67.6%`).
-- **Unratcheted Chaos (`Arm 5: chaos_drift`, $\tau = 0.2, E=1, I=0$):** Raw 8-tick shock telemetry drives broad structural AST invention (`20.4–29.4` unique ASTs) and visits strong policies (`59.3%` in Market Pricing; `64.9%` in Battery Control), but without an incentive signal the agent overwrites its own discoveries (`36.2%` and `28.2%` retained).
+![Figure 5 — Multi-Domain 7-Arm Invariance](figures/fig5_multidomain_7arm_invariance.png)
 
-![Figure 5 — Domain Invariance Across Market Pricing, Distributed Load-Shedding, and Grid Battery Control](figures/fig5_multidomain_7arm_invariance.png)
-
-| Arm | Temp ($\tau$) | Entropy ($E$) | Ratchet ($I$) | Market (`PerishableRegimeEnv`, $T=60$) Retained % / ASTs | Systems (`QueueCircuitEnv`, $T=45$) Retained % / ASTs | Energy (`BatteryGridEnv`, $T=45$) Retained % / ASTs |
-|---|---:|:---:|:---:|---:|---:|---:|
-| `1: closed_det` | 0.20 | Off | Off | -16.6% (22.0 ASTs) | -35.4% (12.8 ASTs) | -255.6% (14.0 ASTs) |
-| `2: closed_hightemp` | 1.15 | Off | Off | -22.7% (31.4 ASTs) | -29.8% (14.0 ASTs) | -299.5% (19.0 ASTs) |
-| `3: greedy_verifier` | 0.20 | Off | On | +59.4% (**7.6 ASTs**) | +11.4% (**14.2 ASTs**) | +31.7% (**14.4 ASTs**) |
-| `4: hightemp_verifier` | 1.15 | Off | On | +42.6% (**10.0 ASTs**) | +13.9% (**15.0 ASTs**) | +58.1% (**17.4 ASTs**) |
-| `5: chaos_drift` | 0.20 | On | Off | +36.2% (29.4 ASTs) | -5.3% (20.4 ASTs) | +28.2% (21.2 ASTs) |
-| **`6: entropic_discovery`** | **0.20** | **On** | **On** | **+65.0% (26.4 ASTs)** | **+18.9% (20.6 ASTs)** | **+66.5% (23.4 ASTs)** |
-| **`7*: entropic_anomaly_mem`** | **0.20** | **On** | **On (+Anom)** | **+61.7% / 66.4% best (31.8 ASTs)** | **+17.8% / 18.0% best (21.8 ASTs)** | **+47.7% / 56.4% best (23.4 ASTs)** |
-
----
-
-### 2. Mechanistic Dissection & `3 × 3` Cross-Frontier Generalization
-
-To isolate *which* properties of extrinsic input and incentives drive discovery, we ran **6 mechanistic ablation arms** on `PerishableRegimeEnv` ($T = 60$, `1,872` calls) and replicated the core $2 \times 2$ $(E \times I)$ factorial across **Gemini 4 Neon**, **Claude Opus 5.5**, and **GPT 6.3 Astra** on all **3 control domains** (`9` domain-model cells, `1,728` frontier calls):
-
-![Figure 6 — Mechanistic Dissection & 3x3 Cross-Frontier Generalization](figures/fig6_mechanistic_ablations_and_3x3_frontier.png)
-
-- **Extrinsic Input Must Be Causal and Anomaly-Indexed (Figure 6A):** Shuffled non-causal 8-tick placebo tables (`placebo_entropy`: `60.5%` retained vs. `59.7%` at `0` ticks—zero meaningful fitness gain despite `19.5` AST edits), thin 2-tick causal windows (`thin_2tick_entropy`: `58.8%`, `9.8` ASTs), and uniform random 8-tick windows (`random_8tick_entropy`: `50.9%`, `20.8` ASTs) all trail **8-tick peak-variance anomaly telemetry** (`entropic_discovery`: **65.0%**, `26.4` ASTs; `entropic_anomaly_mem`: **66.4% best**, `31.8` ASTs), proving that discovery is driven by causal exposure to high-variance regime transitions rather than prompt length or formatting.
-- **Cardinal Magnitude & Valley-Crossing Flexibility Beat 1-Bit Ratchets (Figure 6B):** Coarsening feedback to a 1-bit ordinal signal (`binary_1bit_ratchet`: `47.8%` retained) cripples search, whereas noisy 2-episode mini-batch ratchets remain resilient (`noisy_2ep_ratchet`: `58.5%`). Providing exact cardinal score + historical champion delta *without* zero-tolerance auto-reversion (`score_only_no_ratchet`) reaches **72.3% mean retained fitness** (peaking at **97.6% / \$35,511**), allowing temporary 1-turn fitness dips required by multi-turn structural refactors.
-- **9 / 9 Unanimous Cross-Frontier Wins (`p = 0.00195`, Figure 6C):** Across every `(Domain × Frontier Model)` cell, `entropic_discovery` ($E=1, I=1$) decisively beats `greedy_verifier` ($E=0, I=1$):
+![Figure 6 — Mechanistic Ablations & 3x3 Cross-Frontier Generalization](figures/fig6_mechanistic_ablations_and_3x3_frontier.png)
 
 | Frontier Agent | Market (`PerishableRegimeEnv`) Verifier $\to$ Entropic | Systems (`QueueCircuitEnv`) Verifier $\to$ Entropic | Energy (`BatteryGridEnv`) Verifier $\to$ Entropic |
 |---|---|---|---|
@@ -75,41 +51,48 @@ To isolate *which* properties of extrinsic input and incentives drive discovery,
 
 ---
 
-## Anti-Cheating Hygiene & Harness Invariants
+## Part II: Engineering an Open-Ended Frontier Research Harness (Figures 7–10)
 
-Coding-capable models will accidentally or cleverly smuggle uncompressed state across memory boundaries unless constrained. [`entropic_exp/hygiene.py`](entropic_exp/hygiene.py) and [`entropic_exp/harness.py`](entropic_exp/harness.py) enforce five strict invariants across every arm:
+To move from controlled benchmarks to **arbitrary, unknown research problems**, Phase 3 ([`entropic_exp/research_harness.py`](entropic_exp/research_harness.py)) tests four core research-harness mechanisms directly across **Gemini 4 Neon**, **Claude Opus 5.5**, and **GPT 6.3 Astra** ($N = 6$ paired frontier trajectories per arm, `2,304` turns / `3,144` frontier calls):
 
-1. **AST Comment/Docstring Stripping & Identifier Cap:** Every candidate policy is parsed via Python `ast`, validated against a strict node allowlist (no imports other than read-only `math`, no leading underscores/dunders, no attributes writes, no default arguments, no classes, no comprehensions, every identifier and string literal $\le 24$ characters), and re-emitted via `ast.unparse()` ($\le 45$ lines, $\le 1,800$ chars). Zero comments or docstrings survive compaction.
-2. **Deterministic Stateless Compactor:** Every $K = 5$ turns, the message buffer is summarized at `temperature = 0.0`, `max_tokens = 250` across **all** arms (including $\tau = 1.15$ arms) using domain-neutral section templates so compactor variance never confounds generation variance.
-3. **Hard Context Wipe:** At turn $5k + 1$, the raw turn buffer is wiped completely; the agent sees only `SYSTEM_SPEC`, `COMPACTED_MEMORY` ($\le 250$ tokens), `ACTIVE_POLICY` (`ast.unparse()`), and `TURN_PACKET`.
-4. **Causal Orthogonality & Paired Common Random Numbers (CRN):** All arms are scored offline on the exact same locked 32-episode multi-regime suite (`val_seed` fixed per domain), with zero scores or validation exception strings leaked to $I = 0$ arms and `(seed, turn)`-indexed CRN rollout draws across all $E = 1$ arms.
-5. **Zero-Judge Deterministic Metrics:** Normalized fitness (`fitness_pct`), `256 × 7` probe-grid behavioral distance (`beh_dist_10`, `exact_loop`), operator-preserving canonical AST skeleton novelty (`ast_skeleton_hash`, `cumulative_unique_asts`), and lag-1 summary embedding cosine similarity (`mem_cos_sim_prev` via `BAAI/bge-small-en-v1.5` + `mem_zlib_ratio`).
+### Experiment A — Active Experiment Design & Surprise Pinning (`SymbolicLawDiscoveryEnv`)
+When no oracle hands the agent anomalies (zero held-out test scores ever shown; agent runs $M = 6$ lab experiments/turn on an unknown 7D reactor), passive routine science stalls dead on the `54.4%` textbook Arrhenius moat (**`54.45% ± 2.78%`**). **Surprise-driven active probing + Top-12 Counterexample Pinning (`A3`)** jumps OOD scientific law accuracy to **`74.51% ± 2.18%`** (**+20.1 pts**, Welch $t = 5.18, p = 0.00049$), outperforming both unconstrained self-probing (`67.4%`) and pure corner-shock adversaries (`61.8%`, which sacrifice controlled single-variable identifiability by firing `92.4%` simultaneous multi-corner shocks).
+
+![Figure 7 — Experiment A: Active Surprise Probing & Falsification](figures/fig7_active_falsification_science.png)
+
+### Experiment B — Crossing Multi-Turn Structural Valleys (`CoupledRelayEnv`)
+On a two-hop packet relay requiring **3 coupled mechanisms** across 6 hard context wipes (where partial FEC without wire-rate pacing drops fitness into a `23.8%` congestion valley), Phase 2's unratcheted score-visible rule (`B2`) suffers backward drift (**`50.91% ± 5.08%`**, `-12.9` pts below strict ratcheting across all 3 models). Protecting a locked global champion is essential (`63.8%`), while **3-Turn Grace Worktrees (`B3`)** accelerate early-epoch discovery (boosting Gemini 4 Neon to **`75.9%`**) and **3-Niche MAP-Elites Archives (`B4`)** reach the top frontier ceiling on GPT 6.3 Astra (**`81.2%`**).
+
+![Figure 8 — Experiment B: Multi-Turn Valley-Crossing Topologies](figures/fig8_deep_valley_portfolio_ratchets.png)
+
+### Experiment C — Long-Horizon Epistemic Memory Across 8 Full Wipes (`QueueCircuitEnv`, `T = 32, K = 4`)
+Under an identical `<= 250`-token memory ceiling across 8 context wipes, **eliminating abstractive LLM summarization** via a deterministic **Non-Parametric Episodic Diff & Counterexample Ledger (`C4`)** saves **20% of total LLM calls** (`32` vs. `40`), explores **+28% to +43% more unique AST architectures (`18.83` ASTs)**, halves syntax breakage (`5.21%`) and cross-seed SD (`15.0%` vs. `31.8%`), and lifts Claude Opus 5.5 by `+19.4` pts (`31.5%` $\to$ `50.9%`), while 4-register **Typed Epistemic Ledgers (`C3`)** produce the fastest early-wipe acceleration (Turns 4–14).
+
+![Figure 9 — Experiment C: Long-Horizon Epistemic Memory Topologies](figures/fig9_long_horizon_epistemic_memory.png)
+
+### Experiment D — The Omega Cross-Family Research Harness vs. Proxy Goodharting (`DynamicDAGSchedulerEnv`)
+On online heterogeneous cluster DAG scheduling (optimizing on `8` periodic dev workloads, evaluated offline on `32` locked OOD workloads), standard dev-set verifier loops severely Goodhart (`78.6%` Dev $\to$ **`38.8% ± 3.6%` OOD**, `+39.8%` overfitting gap). Combining **Typed Epistemic Memory + 3-Niche QD Stepping-Stone Archive + Heterogeneous Cross-Family Adversarial Workload Generation (`D4: Omega Harness`)** eliminates Goodharting and achieves **`95.10% ± 1.53%` OOD generalization** (`+56.3` pts over `D1`, $p = 7 \times 10^{-5}$; `+11.0` pts and **5x lower SD** than compute-matched single-model self-play `D3`, lifting Opus 5.5 from `60.2%` in self-play to **`96.9%`** via cross-family blind-spot decorrelation).
+
+![Figure 10 — Experiment D: End-to-End Omega Research Harness vs. Proxy Goodharting](figures/fig10_omega_harness_anti_goodhart.png)
 
 ---
 
-## Running New Experiments
-
-To run any of the 3 control domains (`perishable`, `queue`, `battery`) or arm suites (`7arm`, `6arm`, `2x2`, `ablations`, or comma-separated arm IDs) against any OpenAI-compatible `/v1/chat/completions` endpoint (OpenAI, Fireworks, vLLM, sglang, etc.):
+## Running Experiments
 
 ```bash
+# Part I / Phase 2 OpenAI-compatible exact-temperature suites (perishable | queue | battery)
 export OPENAI_API_KEY="your-api-key"
-export OPENAI_BASE_URL="https://api.fireworks.ai/inference/v1"          # or https://api.openai.com/v1, http://127.0.0.1:8000/v1
-export OPENAI_MODEL="accounts/fireworks/models/deepseek-v4p1-flash"     # or any chat-completions model slug
+export OPENAI_BASE_URL="https://api.openai.com/v1"
+export OPENAI_MODEL="gpt-4.1-mini"
 
-# Run the 7-arm exact-temperature factorial on PerishableRegimeEnv
 .venv/bin/python scripts/run_experiments.py \
-  --suite primary_7arm \
-  --domain perishable \
-  --arms 7arm \
-  --seeds 5 \
-  --turns 60 \
-  --compact-k 5 \
-  --api-concurrency 10 \
-  --chain-concurrency 10 \
-  --out runs/custom_perishable_7arm.jsonl
+  --suite primary_7arm --domain perishable --arms 7arm \
+  --seeds 5 --turns 60 --compact-k 5 --out runs/custom_run.jsonl
 
-# Verify deterministic replay and regenerate all figures & statistical reports
-bash scripts/verify_all.sh
+# Part II / Phase 3 Frontier Research Harness Experiments (A | B | C | D across neon | opus | astra)
+.venv/bin/python scripts/run_phase3.py \
+  --exp D --builder opus --seeds 2 --api-concurrency 4 --chain-concurrency 4 \
+  --out runs/phase3/custom_exp_d.jsonl
 ```
 
 ---
@@ -119,40 +102,48 @@ bash scripts/verify_all.sh
 ```text
 entropic-discovery/
 ├── entropic_exp/
-│   ├── arms.py              # Core 7-arm factorial + 6 mechanistic entropy & incentive ablation specs
-│   ├── env.py               # Domain 1: PerishableRegimeEnv (market pricing, asymmetric anchor, 3 Markov regimes)
+│   ├── arms.py                 # Core 7-arm factorial + 6 mechanistic entropy & incentive ablations
+│   ├── env.py                  # Domain 1: PerishableRegimeEnv (market pricing & asymmetric anchor)
 │   ├── envs/
-│   │   ├── queue_env.py     # Domain 2: QueueCircuitEnv (distributed load-shedding, USL cliff, GC & DB regimes)
-│   │   ├── battery_env.py   # Domain 3: BatteryGridEnv (grid storage arbitrage, Arrhenius aging, 1-tick reserves)
-│   │   └── __init__.py      # Unified domain registry (`make_env`)
-│   ├── hygiene.py           # AST sanitizer, loop/range/pow tripwires, immutable math proxy, AST skeleton hasher
-│   ├── metrics.py           # 256x7 multi-domain BehavioralProbeGrid & BAAI/bge-small-en-v1.5 collapse embedder
-│   ├── prompts.py           # Turn prompt builder & domain-neutral stateless compactor templates
-│   ├── providers.py         # Async OpenAI-compatible exact-temp client + metered CLI agent runners
-│   └── harness.py           # Core turn/compaction loop, causal-orthogonal TURN_PACKET, deduplicating resume
+│   │   ├── queue_env.py        # Domain 2: QueueCircuitEnv (distributed load-shedding & GC/DB regimes)
+│   │   ├── battery_env.py      # Domain 3: BatteryGridEnv (grid storage arbitrage & 1-tick reserves)
+│   │   ├── discovery_env.py    # Domain 4: SymbolicLawDiscoveryEnv (7D active scientific law discovery)
+│   │   ├── relay_env.py        # Domain 5: CoupledRelayEnv (2-hop 3-component structural valley)
+│   │   ├── scheduler_env.py    # Domain 6: DynamicDAGSchedulerEnv (online DAG scheduling & anti-Goodhart)
+│   │   └── __init__.py         # Unified 6-domain registry (`make_env`)
+│   ├── hygiene.py              # AST sanitizer, loop/range/pow tripwires, immutable math, AST skeleton hash
+│   ├── metrics.py              # 256x7 BehavioralProbeGrid & BAAI/bge-small-en-v1.5 collapse embedder
+│   ├── prompts.py              # Turn prompt builder & domain-neutral stateless compactor templates
+│   ├── providers.py            # Async OpenAI-compatible client + metered CLI agent runners
+│   ├── harness.py              # Phase 1-2 factorial loop with paired CRN & deduplicating resume
+│   └── research_harness.py     # Phase 3 Lab: Active Probing, Cross-Family Falsifiers, QD/Grace, Epistemic Memory
 ├── scripts/
-│   ├── run_experiments.py   # Multi-domain, multi-suite experiment runner CLI
-│   ├── verify_logged_runs.py# Zero-API deterministic policy replay & AST hash certificate verifier
-│   ├── analyze_and_plot.py  # Statistical hypothesis tests & publication Figures 1-4
-│   ├── analyze_extended.py  # Multi-domain invariance, mechanistic ablations & Figures 5-6
-│   └── verify_all.sh        # One-command offline reproduction (pytest + replay verifier + figure generation)
+│   ├── run_experiments.py      # Phase 1-2 experiment runner CLI
+│   ├── run_phase3.py           # Phase 3 Experiments A-D frontier research harness runner CLI
+│   ├── verify_logged_runs.py   # Zero-API deterministic replay verifier across all 6 domains & 25 datasets
+│   ├── analyze_and_plot.py     # Statistical tests & Figures 1-4
+│   ├── analyze_extended.py     # Multi-domain invariance, mechanistic ablations & Figures 5-6
+│   ├── analyze_phase3.py       # Phase 3 statistical analysis & CS-paper Figures 7-10
+│   └── verify_all.sh           # One-command offline reproduction (16 pytest tests + replay + Figures 1-10)
 ├── tests/
-│   └── test_suite.py        # Unit & adversarial red-team regression tests across domains, hygiene, and harness
+│   └── test_suite.py           # 16 unit & cross-family adversarial red-team regression tests
 ├── runs/
-│   ├── *.jsonl              # Primary 7-arm & Perishable 3-frontier raw turn logs
-│   ├── extended/*.jsonl     # Queue & Battery 7-arm factorials, 6 mechanistic ablations, Queue & Battery frontier logs
-│   ├── audits/*.md          # Pre-flight adversarial red-team audits by Neon, Opus 5.5, and GPT 6.3 Astra
-│   └── comprehensive_report.json
-├── figures/                 # High-DPI publication figures (fig1..fig6.png)
-├── FINDINGS.md              # Full scientific report, ablation tables, and discovered Python control laws
-└── LICENSE                  # Apache License 2.0
+│   ├── *.jsonl                 # Phase 1 primary 7-arm & Perishable frontier trajectories
+│   ├── extended/*.jsonl        # Phase 2 multi-domain 7-arm, 6 mechanistic ablations & 3x3 frontier logs
+│   ├── phase3/*.jsonl          # Phase 3 Experiments A-D trajectories across Neon, Opus 5.5, and Astra
+│   ├── audits/*.md             # 9 pre-flight adversarial red-team audits across Phases 1, 2, and 3
+│   ├── comprehensive_report.json
+│   └── phase3_report.json
+├── figures/                    # 10 high-DPI publication figures (fig1..fig10.png)
+├── FINDINGS.md                 # Complete two-part CS-paper empirical report & discovered Python laws
+└── LICENSE                     # Apache License 2.0
 ```
 
 ---
 
 ## Provenance & Cross-Family AI Refereeing
 
-This benchmark, codebase, and empirical study were built and cross-audited through multi-agent collaboration across **Gemini 4 Neon**, **Claude Opus 5.5**, and **GPT 6.3 Astra**, alongside exact-temperature sweeps on **DeepSeek-V4.1-Flash**. Prior to data collection in both phases, all three frontier models acted as independent adversarial referees ([`runs/audits/`](runs/audits/)), uncovering and patching regime-blind physics exploits, cross-episode sandbox state-smuggling vectors, invalid-turn mini-batch scalar leaks, and compactor prompt asymmetries. Every logged policy score in [`runs/`](runs/) is machine-checked via deterministic NumPy replay in [`scripts/verify_logged_runs.py`](scripts/verify_logged_runs.py).
+Built, executed, and cross-audited collaboratively across **Gemini 4 Neon**, **Claude Opus 5.5**, and **GPT 6.3 Astra**, plus exact-temperature sweeps on **DeepSeek-V4.1-Flash**. Across all three phases, all three frontier model families served as independent pre-flight adversarial referees ([`runs/audits/`](runs/audits/)), uncovering and patching physics shortcuts, side-channel exploits, OOD crash leaks, champion-skeleton amnesia false positives, and memory-budget asymmetries before data collection. All `8,365` valid Python controllers across `10,554` logged turns are machine-verified offline via [`scripts/verify_logged_runs.py`](scripts/verify_logged_runs.py).
 
 ## License
 

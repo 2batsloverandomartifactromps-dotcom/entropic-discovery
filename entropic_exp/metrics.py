@@ -32,6 +32,9 @@ class BehavioralProbeGrid:
         self.n_probes = self.n_seqs * self.seq_len  # 256
         if env is not None and hasattr(env, "build_probe_scenarios"):
             self.probes: list[list[dict[str, float | int]]] = env.build_probe_scenarios(seed)
+        elif env is not None and hasattr(env, "build_probe_states"):
+            flat = env.build_probe_states(self.n_probes)
+            self.probes = [flat[i * self.seq_len : (i + 1) * self.seq_len] for i in range(self.n_seqs)]
         else:
             self.probes = self._build_grid(seed)
 

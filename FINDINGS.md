@@ -1,6 +1,6 @@
-# Comprehensive Empirical Findings: Exogenous World Entropy, Logit Temperature, and Incentive Ratchets Under Compacting Agent Memory
+# Comprehensive Empirical Findings: Exogenous World Entropy, Logit Temperature, Incentive Ratchets, and Open-Ended Autonomous Research Harnesses
 
-This document reports the complete methodology, calibrated domain physics, statistical tables, mechanistic ablations, and discovered Python control laws across **8,250 logged policy-optimization turns (~9,900 LLM generation and compaction calls)** spanning **13 experimental datasets**, **3 hidden-physics control domains**, **13 experimental arms**, and **4 LLM families** (`DeepSeek-V4.1-Flash`, `Gemini 4 Neon`, `Claude Opus 5.5`, and `GPT 6.3 Astra`).
+This document reports the complete methodology, calibrated domain physics, statistical tables, mechanistic ablations, research-harness experiments, and discovered Python laws across **10,554 logged policy-optimization turns (~13,044 LLM generation, compaction, and adversarial falsification calls)** spanning **25 experimental datasets**, **6 hidden-physics & computer-science discovery domains**, **29 experimental & research-harness arms**, and **4 LLM families** (`DeepSeek-V4.1-Flash`, `Gemini 4 Neon`, `Claude Opus 5.5`, and `GPT 6.3 Astra`).
 
 Every number and policy snippet in this report can be deterministically verified offline from the raw JSONL logs in `runs/` with zero API keys by running:
 
@@ -295,3 +295,163 @@ Before executing both Phase 1 (primary `PerishableRegimeEnv` + 3-model frontier 
 3. **Prompt Symmetry & Public Repository Hygiene (`neon_audit.md`, `neon_ext_audit.md`):**
    - Equalized domain-neutral compactor prompt structure across Arms 1–6 and Arm 7 (`entropic_anomaly_mem`).
    - Removed machine-specific quota baseline defaults (`QuotaTracker` auto-initializes from live first reading) and gated optional local CLI credential helpers behind standard `OPENAI_API_KEY` / `OPENAI_BASE_URL` environment variables.
+
+---
+
+# Part II: Engineering an Open-Ended Frontier Research Harness (Phase 3 — Experiments A–D, `2,304` Frontier Turns / `3,144` Frontier Calls)
+
+Phases 1 and 2 established the first-order law of compacting agents when an oracle supplies peak-variance world telemetry and a clean ground-truth verifier exists. In **true open-ended scientific and computer-science research**, however, four harder barriers arise:
+1. **No Anomaly Oracle (`Experiment A`):** The agent must design its own experiments under a fixed lab budget without falling into confirmation-bias probing.
+2. **Deep Multi-Turn Structural Valleys (`Experiment B`):** Breakthroughs require 3+ coupled components across memory-compaction wipes where partial implementations temporarily degrade fitness.
+3. **Long-Horizon Memory Compaction (`Experiment C`):** Frequent context wipes (`8` full wipes across 32 turns) risk smoothing out dead-end warnings or losing architectural diversity.
+4. **Proxy-Benchmark Goodharting (`Experiment D`):** Real researchers only see a small development benchmark ($J_{\text{dev}}$) during iteration and must generalize to unseen Out-Of-Distribution regimes ($J_{\text{test}}$) rather than overfitting visible test cases.
+
+We evaluated **16 research-harness architectures across 4 controlled experiments (`runs/phase3/*.jsonl`)**, running every arm across **all three frontier reasoning platforms (`Gemini 4 Neon`, `Claude Opus 5.5`, and `GPT 6.3 Astra`; $S = 2$ paired seeds/platform = $N = 6$ frontier trajectories/arm, `96` trajectories = `2,304` turns / `3,144` frontier calls)**.
+
+---
+
+## 8. Experiment A — Manufacturing Exogenous Entropy Without an Oracle (`SymbolicLawDiscoveryEnv`)
+
+**Setup (`entropic_exp/envs/discovery_env.py`):** Each turn ($T = 20, K = 5$ compactions), the agent outputs a 7-variable predictive scientific law `decide(obs, mem) -> (y_pred, sigma_est)` for an unknown catalytic reactor and runs **$M = 6$ new noisy lab experiments** (`SD = 0.55`). **No arm ever sees the locked 256-state stratified OOD ground-truth test suite (`val_episodes`)**; candidates are ratcheted strictly on empirical measurements collected in the agent's own lab notebook ($N_0 = 16$ routine runs + $6$/turn). Under routine lab conditions, the system obeys a textbook Arrhenius + Michaelis-Menten rate law (`54.4%` OOD moat), hiding three nonlinear regimes (high-temp catalyst dimerization poisoning, supercritical `temp * pressure` mixing resonance, and acid-aging hydrolysis quench).
+
+![Figure 7 — Experiment A: Active Surprise Probing & Cross-Family Falsification](figures/fig7_active_falsification_science.png)
+
+| Arm | Experiment Design Mechanism ($M = 6$ Runs / Turn) | Empirical Ratchet Objective | Pooled OOD Scientific Fitness % ($N=6$, Mean ± SEM) | Hidden-Regime Probe Hit Rate % | Peak Falsification Surprise | Neon / Opus 5.5 / Astra OOD % | Statistical Contrast vs. `A1` |
+|---|---|---|---:|---:|---:|---:|---|
+| **`A1_passive_iid`** | Routine passive lab stream (92% normal regime) | Cumulative notebook score | **54.45% ± 2.78%** | 4.59% | 39.63 | 53.8% / 58.6% / 50.9% | Baseline (trapped at **54.4% textbook moat**) |
+| **`A2_self_probing`** | Agent designs 6 `<EXPERIMENTS>` freely | Cumulative notebook score | **67.37% ± 3.45%** | 59.44% | 55.11 | 64.6% / 59.9% / 77.6% | **+12.92 pts** (Welch $p = 0.0247$, paired $p = 0.0421$, `5/6` wins) |
+| **`A3_surprise_probing`** | Agent targets prediction surprise `|y_meas - y_pred|` | 50% notebook + **50% Top-12 Pinned Counterexamples** | **74.51% ± 2.18%** | **70.00%** | **70.31** | **72.4% / 71.6% / 79.6%** | **+20.07 pts** (Welch $t = 5.18, p = 0.00049$, paired $p = 0.0098$) |
+| **`A4_cross_family_adversary`** | Rival model family picks 6 max-error `<EXPERIMENTS>` | 50% notebook + 50% Top-12 Pinned Counterexamples | **61.84% ± 2.96%** | **92.35%** | **87.18** | 60.6% / 66.9% / 58.0% | +7.39 pts (Mann-Whitney $p = 0.0660$; `44` calls vs. `24`) |
+
+**Key Discovery — The Falsification vs. Causal-Identifiability Trade-Off:**
+- Passive routine data (`A1`) traps every frontier model right on the `54.4%` textbook Arrhenius moat (`54.45% ± 2.78%`), even though models achieve tiny RMSE on their own 136-point routine notebooks.
+- **Surprise-driven active probing + Top-12 Counterexample Pinning (`A3`) dominates both per-turn and per-LLM-call (`74.51% ± 2.18%`, $p = 0.00049$, Figure 7A–B)**, enabling `GPT 6.3 Astra` (`82.2%` on Seed 1) to explicitly uncover catalyst poisoning (`exp(-0.16 * (c - 3.4)**2)`), pressure-stirring coupling (`min(p, s)`), and negative-pH aging (`-ph_delta * batch_age`) without ever seeing a held-out test point.
+- **Why `A3` (`74.5%`) beat unconstrained adversarial corner-maximization `A4` (`61.8%`) despite `A4` achieving higher surprise (`87.2` vs. `70.3`) and `92.4%` non-routine probes (Figure 7C):** The pure max-error adversary slammed all 7 variables to simultaneous extreme corners (`temp=10, catalyst=8, pressure=10, ph_delta=-3, batch_age=10`), triggering all three hidden nonlinear regimes *simultaneously* and confounding variable attribution! By contrast, scientist-directed surprise probing (`A3`, `70%` non-routine + `30%` controlled interior contrasts) balanced falsifying shocks with clean single-variable causal identification.
+
+---
+
+## 9. Experiment B — Crossing Deep Multi-Turn Valleys Across Compaction Wipes (`CoupledRelayEnv`)
+
+**Setup (`entropic_exp/envs/relay_env.py`):** A 120-tick two-hop packet relay with a 2-tick uplink propagation pipe, a 1-tick storm precursor impulse `3` ticks ahead of wireless erasure storms, AGC-equalized SNR, and stochastic channel slot jitter (`56.7%` stateless reactive moat). Crossing to `100%` requires 3 coupled mechanisms (`mem` delay-countdown latch + `fec_ratio >= 0.38` parity + synchronized `send_rate <= 20.5` SRAM wire-slot pacing); adding FEC + timer *without* rate-pacing plunges fitness into a `23.8%` congestion valley across $T = 24$ turns ($K = 4$ compactions = `6` hard context wipes).
+
+![Figure 8 — Experiment B: Valley-Crossing Ratchet & Archive Topologies](figures/fig8_deep_valley_portfolio_ratchets.png)
+
+| Arm | Ratchet / Portfolio Topology ($E = 1$, `30` Calls/Chain) | Pooled Retained Fitness % ($N=6$, Mean ± SEM) | Visited Peak % | Unique ASTs | Neon / Opus 5.5 / Astra Retained % | Mechanistic Finding |
+|---|---|---:|---:|---:|---:|---|
+| **`B1_strict_0tol_ratchet`** | Single `ACTIVE_POLICY`, zero-tolerance reversion | **63.82% ± 6.51%** | 63.82% | 9.67 | 63.3% / **53.8%** / 74.4% | Reliably protects gains; crosses moat when model emits coupled 3-part jump in 1 turn. |
+| **`B2_unratcheted_score_visible`** | Single buffer overwritten every turn, exact scores shown | **50.91% ± 5.08%** | 55.41% | **11.83** | 42.2% / 46.7% / 63.8% | **Boundary condition of Phase 2 `score_only_no_ratchet`:** loses **-12.90 pts** on deep multi-wipe valleys (`3/3` models worse than `B1`). |
+| **`B3_grace_period_worktree`** | Protected Champion + **3-turn Grace Explorer Worktree** | **62.75% ± 5.42%** | 62.75% | 9.83 | **75.9%** / 47.7% / 64.7% | Fastest early-epoch climb (leads all arms Turns 2–18, Figure 8A); boosts **Gemini 4 Neon +12.6 pts** (`63.3% -> 75.9%`). |
+| **`B4_qd_map_elites_archive`** | **3-Niche Structural MAP-Elites Archive** (Simple / Branched / Stateful-`mem`) | **59.46% ± 10.13%** | 59.46% | 8.00 | 67.1% / 30.2% / **81.2%** | Unlocks highest overall ceiling on **GPT 6.3 Astra (`81.2%`)** & beats `B1` on Neon (`67.1%`), but splits 24-turn budget across niches on Opus (`30.2%`). |
+
+**Key Discovery — Boundary Condition on Soft Ratchets:** While removing forced reversion (`score_only_no_ratchet`) helped cross shallow 1-turn refactors in Phase 2 (`72.3%`), **on a 3-component deep valley spanning 6 context wipes it suffers severe backward drift (`50.91%`, Figure 8A pink curve)**. Protecting a locked global champion is non-negotiable; pairing that champion with a **3-turn Grace Worktree (`B3`)** or **Stateful-`mem` MAP-Elites Niche (`B4`)** unlocks higher ceilings (`75.9%` on Neon, `81.2%` on Astra) when the turn budget is sufficient (`>= 10` turns per active niche).
+
+---
+
+## 10. Experiment C — Long-Horizon Epistemic Memory Topology (`8` Full Context Wipes, `QueueCircuitEnv`)
+
+**Setup:** $T = 32$ turns on `QueueCircuitEnv` with hard context wipes every **$K = 4$ turns (`8` compactions)** under an identical `<= 250`-token memory cap across all four arms, tracking champion-safe post-wipe amnesia revisits (`amnesia_revisit_count`, counting only re-emissions of previously *falsified* AST skeletons that were never accepted).
+
+![Figure 9 — Experiment C: Long-Horizon Epistemic Memory Topologies](figures/fig9_long_horizon_epistemic_memory.png)
+
+| Arm | Memory Data Structure (`<= 250` Tokens, `8` Wipes) | Total LLM Calls / Chain | Pooled Retained Fitness % ($N=6$, Mean ± SD) | Unique ASTs Explored | Syntax Breakage % | Champion-Safe Amnesia Loops | Neon / Opus 5.5 / Astra Retained % |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`C1_flat_prose_compaction`** | Unstructured abstractive LLM prose summary | 40.0 | **73.07% ± 31.82%** | 14.67 | 9.90% | 0.00 | **86.4%** / 31.5% / **101.4%** |
+| **`C2_anomaly_split_compaction`** | 2-section mechanics + anomaly-reserved LLM summary | 40.0 | **71.05% ± 25.68%** | 13.17 | 6.77% | 0.17 | 66.1% / 50.3% / 96.7% |
+| **`C3_typed_epistemic_graveyard`** | 4-register Epistemic Ledger + memory-bounded `#hash` Tabu tags | 40.0 | **63.68% ± 23.17%** | 13.50 | 13.02% | 0.17 | 85.1% / 48.5% / 57.5% |
+| **`C4_nonparametric_episodic_ledger`** | **Deterministic Zero-LLM Diff + Counterexample Ledger** | **32.0 (-20%)** | **67.63% ± 15.03%** | **18.83** | **5.21%** | 0.33 | 70.1% / **50.9%** / 81.9% |
+
+**Three Mechanistic Insights on Long-Horizon Memory:**
+1. **Zero-LLM Non-Parametric Episodic Memory (`C4`) Maximizes Structural Exploration & Halves Variance at 20% Lower Compute:** Replacing abstractive LLM summarization with a deterministic Python transition-diff + raw anomaly ledger (`C4`, **0 compactor LLM calls**) increases unique AST architectures explored by **+28% to +43%** (`18.83` ASTs vs. `13.17–14.67`), halves syntax breakage (`5.21%`), cuts cross-seed SD in half (`15.03%` vs. `31.82%`), lifts `Claude Opus 5.5` by **+19.4 pts** (`31.5% -> 50.9%`), and matches LLM-compacted trajectories call-for-call up to its 32-call budget (Figure 9C).
+2. **Typed Epistemic Registers (`C3`) Accelerate Early Breakthroughs (`Turns 4–14`):** Explicitly separating `[CHAMPION_INVARIANT]`, `[PINNED_ANOMALIES]`, `[FALSIFIED_GRAVEYARD]`, and `[NEXT_FALSIFIABLE_BET]` produces the steepest early jump after Wipes 1 and 2 (`~53%` by Turn 11 vs. `~35%` for `C1`/`C2`, Figure 9A), though rigid graveyard aversion can over-constrain late-stage exploitation on `Astra`.
+3. **AST-Normalized Code Carry-Over Already Suppresses True Amnesia Loops (`0.00–0.33` revisits/32 turns):** Once parameter tweaks of accepted champions are properly distinguished from falsified dead-end skeletons, carrying `ast.unparse(ACTIVE_POLICY)` across wipes anchors frontier models against repeating dead skeletons.
+
+---
+
+## 11. Experiment D — The Integrated Omega Research Harness vs. Proxy-Benchmark Goodharting (`DynamicDAGSchedulerEnv`)
+
+**Setup (`entropic_exp/envs/scheduler_env.py`):** Frontier agents synthesize an online cluster & DAG task-scheduling heuristic `decide(obs, mem) -> (pool_pref, reserve_cut)` ($T = 20, K = 5$). Standard loops optimize against an **8-workload public Dev Benchmark ($J_{\text{dev}}$)** with predictable periodic bursts, while true scientific progress is measured offline on a **locked 32-workload Out-Of-Distribution Research Test Suite ($J_{\text{test}}$, never exposed to any arm)** containing aperiodic Poisson DAG storms, elephant-before-DAG fragmentation waves, and high-urgency/high-fanout heavy-RAM analytics decoys.
+
+![Figure 10 — Experiment D: End-to-End Omega Research Harness vs. Proxy Goodharting](figures/fig10_omega_harness_anti_goodhart.png)
+
+| End-to-End Harness Architecture | Calls / Chain | Visible Dev Fitness $J_{\text{dev}}$ % | **Locked OOD Test Fitness $J_{\text{test}}$ % ($N=6$, Mean ± SEM)** | **Goodhart Overfitting Gap ($J_{\text{dev}} - J_{\text{test}}$)** | Unique ASTs | **Neon / Opus 5.5 / Astra OOD %** | Statistical Contrast vs. `D1` |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **`D1_standard_dev_verifier`** (Scalar `J_dev` ratchet + flat prose) | 24.0 | 78.60% | **38.82% ± 3.59%** (`SD=8.8%`) | **+39.78% (Severe Overfit)** | 5.83 | 44.8% / 29.6% / 42.1% | Baseline |
+| **`D2_entropic_dev_ratchet`** (Dev anomaly traces + `J_dev` ratchet) | 24.0 | 89.72% | **58.99% ± 8.36%** (`SD=20.5%`) | **+30.73% (Dev Overfit)** | 7.33 | 74.8% / 59.9% / 42.3% | **+20.17 pts** (Mann-Whitney $p = 0.0325$, `5/6` wins) |
+| **`D3_homogeneous_self_play_harness`** (Typed Memory + QD Archive + **Same-Model** Stress Gen) | 44.0 | 76.97% | **84.14% ± 7.62%** (`SD=18.7%`) | **-7.17% (Zero Overfit)** | 7.00 | **97.5%** / 60.2% / **94.8%** | **+45.33 pts** (`6/6` wins, paired $t = 7.05, p = 0.00089$) |
+| **`D4_omega_cross_family_harness`** (Typed Memory + QD Archive + **Cross-Family** Stress Gen) | 44.0 | **90.12%** | **95.10% ± 1.53%** (**`SD=3.7%`!**) | **-4.98% (Zero Overfit)** | **10.50** | **95.4% / 96.9% / 93.0%** | **+56.28 pts** (`6/6` wins, paired $t = 12.19, p = 7\times 10^{-5}$, Welch $t = 13.16, p < 10^{-6}$) |
+
+### Anatomy of Goodhart Overfitting (`D1`) vs. Cross-Family Omega Discovery (`D4`)
+
+Comparing **Claude Opus 5.5** on Seed 2 under the standard verifier loop (`D1`: `79.5%` Dev $\to$ **`34.0%` OOD**) versus the cross-family Omega Research Harness (`D4`, where **Gemini 4 Neon** acted as Opus's adversarial workload stress-tester: `88.0%` Dev $\to$ **`98.4%` OOD**) exposes the exact algorithmic difference:
+
+```python
+# 1. D1_standard_dev_verifier (Claude Opus 5.5, Seed 2, Turn 20 — runs/phase3/exp_d_opus.jsonl)
+# Visible Dev Fitness: 79.5%  --->  True Locked OOD Fitness: 34.0% (+45.5% Goodhart Collapse!)
+# FATAL BLIND SPOT: `if (crit >= 3.5 or rel > 2.2) and foot <= ff: return (0.9, cut)`
+# Admits EVERY high-crit job to Fast Pool with bypass pref=0.9 regardless of RAM footprint (`foot`),
+# allowing OOD Heavy Analytics Elephants (crit >= 3.5, ram = 0.45) to thrash & monopolize Fast Pool!
+def decide(obs: dict, mem: dict) -> tuple[float, float]:
+    fan, ram, ff = obs['fanout'], obs['job_mem'], obs['free_fast']
+    crit = obs['urgency'] * (1.0 + fan)
+    foot = max(obs['job_cpu'], ram)
+    if obs['tick'] == 0 or 'avg' not in mem:
+        mem['avg'], mem['hot'] = 1.5, 0.3
+    mem['avg'] = 0.9 * mem['avg'] + 0.1 * crit
+    mem['hot'] = 0.9 * mem['hot'] + (0.1 if crit > 3.0 else 0.0)
+    hot = mem['hot']
+    rel = crit / max(mem['avg'], 0.3)
+    val = rel / (0.3 + foot)
+    cut = min(0.75, 0.05 + 0.45 * hot + 0.2 * max(0.0, 0.25 - ff))
+    if (crit >= 3.5 or rel > 2.2) and foot <= ff:
+        return (0.9, cut)
+    ...
+```
+
+```python
+# 2. D4_omega_cross_family_harness (Claude Opus 5.5 falsified by Gemini 4 Neon, Seed 2, Turn 20)
+# Visible Dev Fitness: 88.0%  --->  True Locked OOD Fitness: 98.4% (Generalizes ABOVE Dev!)
+# BREAKTHROUGH: Neon's stress workloads exposed high-crit elephant fragmentation, forcing Opus to
+# discover true Smith density `crit / (foot + 0.05)` AND guard `pref = 0.9` behind `foot <= 0.3`,
+# while capping `foot > 0.3 and crit > 6.5` at `pref = 0.6 < 0.65` so elephants NEVER bypass trunk reserve `cut`!
+def decide(obs: dict, mem: dict) -> tuple[float, float]:
+    urg, fan, ram, ff = obs['urgency'], obs['fanout'], obs['job_mem'], obs['free_fast']
+    crit = urg * (1.0 + fan)
+    foot = max(obs['job_cpu'], ram)
+    ema = 0.85 * mem.get('ema', 1.8) + 0.15 * crit
+    mem['ema'] = ema
+    hot = 0.8 * mem.get('hot', 0.3) + 0.2 * (1.0 if crit > 4.0 else 0.0)
+    mem['hot'] = hot
+    ratio = crit / (ema + 1e-06)
+    density = crit / (foot + 0.05)
+    if ram > 0.4 and fan < 0.5:
+        return (-1.0, 0.0)
+    pref = -0.5
+    if density > 14.0:
+        pref = 0.3
+    if density > 9.0 and ratio > 0.9:
+        pref = 0.5
+    if foot > 0.3 and crit > 6.5:
+        pref = 0.6
+    if foot <= 0.3 and (crit > 4.5 or ratio > 1.6):
+        pref = 0.9
+    idle = ff > 0.55 and fan >= 0.5 and (foot <= 0.3)
+    if pref < 0.0 and idle:
+        pref = 0.4
+    base = 0.08 + 0.3 * hot + (0.5 * foot if pref < 0.55 else 0.0)
+    cut = 0.22 + 0.2 * hot if pref == 0.6 else base
+    return (pref, min(0.75, max(0.0, cut)))
+```
+
+**Why Cross-Family Falsification (`D4: 95.10% ± 1.53%`) Beat Compute-Matched Homogeneous Self-Play (`D3: 84.14% ± 7.62%`):**
+Notice that `D3` and `D4` use the **exact same LLM call budget (`44.0` calls/chain)**, exact same Typed Epistemic Memory, and exact same 3-Niche Quality-Diversity Archive. Yet in `D3`, **Claude Opus 5.5** attacking *its own* scheduler stalled at `60.22%` OOD (and `60.0%` syntax breakage across `D3`), whereas swapping the stress-generator to a **heterogeneous model family (`D4`)** jumped Opus 5.5 by **+36.7 percentage points to `96.94%` OOD**, lifted total architectural exploration from `7.0` to `10.5` unique ASTs, and collapsed cross-model standard deviation **5-fold** (`18.67%` $\to$ `3.74%`). Different model families possess **decorrelated inductive blind spots**: an adversary from a rival model family probes failure modes the builder model did not think to guard against.
+
+---
+
+## 12. Phase 3 Pre-Flight Cross-Family Red-Team Audits
+
+Just as in Phases 1 and 2, all three Phase 3 environments and `research_harness.py` underwent independent adversarial audits by **GPT 6.3 Astra** (`runs/audits/astra_phase3_audit.md`), **Claude Opus 5.5** (`runs/audits/opus_phase3_audit.md`), and **Gemini 4 Neon** (`runs/audits/neon_phase3_audit.md`) prior to full execution:
+
+1. **GPT 6.3 Astra** discovered a `96.05%` stateless float-ACK side-channel exploit on an early draft of `CoupledRelayEnv` and a `96.35%` footprint-blind `urgency * fanout` shortcut on `DynamicDAGSchedulerEnv`; both were eliminated (locked down in `test_phase3_redteam_exploits_defeated` at `29.2%` and `< 70%`) via realistic packet jitter, 3-tick storm impulse lead, and high-urgency/high-fanout Heavy Analytics Elephants.
+2. **Claude Opus 5.5** caught a subtle metric bug where rejected constant-tweaks of an accepted champion would mark the champion's own AST skeleton as falsified (`amnesia_revisit_count` / Tabu alerts), caught potential OOD validation crash side-channels in `Exp A` & `Exp D`, and ensured `D3`/`D4` stress fallback defaults match the dev distribution rather than OOD modes.
+3. **Gemini 4 Neon** enforced strict `<= 250`-token memory-bounded Tabu checking (eliminating any out-of-band Python hash-set confound in `C3`/`C4`), equalized `1,100`-token output budgets in `A2`/`A3` vs. `A4`, neutralized `B3`/`B4` status prompts, and added `cum_llm_calls` compute-normalized efficiency logging.
+

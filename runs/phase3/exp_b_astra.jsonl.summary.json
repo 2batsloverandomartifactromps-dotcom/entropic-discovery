@@ -1,0 +1,15 @@
+{
+  "experiment": "B",
+  "builder": "gpt-6.3-astra",
+  "adversary": null,
+  "turns": 24,
+  "compact_k": 4,
+  "completed_new_chains": 8,
+  "failed_chains": [],
+  "quota_tripped": false,
+  "quota_msg": "",
+  "builder_calls": 240,
+  "builder_quota_delta_pct": 2.0,
+  "adversary_calls": 0,
+  "wall_time_s": 773.34
+}

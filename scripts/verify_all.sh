@@ -17,8 +17,11 @@ echo "=== 2. Deterministically Replaying All Logged Policies (Zero API Keys Requ
 PYTHONPATH="$ROOT" "$PYTHON" scripts/verify_logged_runs.py --runs-dir runs
 
 echo ""
-echo "=== 3. Recomputing Statistical Tables & Publication Figures (Figures 1-6) ==="
+echo "=== 3. Recomputing Statistical Tables & Publication Figures (Figures 1-10) ==="
 PYTHONPATH="$ROOT" "$PYTHON" scripts/analyze_extended.py
+if ls runs/phase3/exp_*.jsonl >/dev/null 2>&1; then
+  PYTHONPATH="$ROOT" "$PYTHON" scripts/analyze_phase3.py
+fi
 
 echo ""
 echo "=== VERIFICATION COMPLETE ==="

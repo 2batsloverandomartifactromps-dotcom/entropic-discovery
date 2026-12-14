@@ -343,3 +343,130 @@ def test_quota_tracker_auto_init_and_window_reset() -> None:
         qt.update_and_check(12.0)
 
 
+@pytest.mark.parametrize("domain", ["discovery", "relay", "scheduler"])
+def test_phase3_domains_staircase_and_properties(domain: str) -> None:
+    env = make_env(domain)
+    ok, clean, msg = sanitize_via_ast(env.initial_policy_code)
+    assert ok, msg
+    fn_init = compile_policy(clean)
+    t0 = time.perf_counter()
+    m_init = env.evaluate_ground_truth(fn_init)
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    assert dt_ms < 25.0, f"{domain} eval took {dt_ms:.2f}ms"
+    assert abs(m_init["profit_mean"] - env.j_naive) < 1.0
+    assert env.j_static_hill > env.j_naive
+    assert env.j_linear_moat >= env.j_static_hill
+    assert env.j_oracle > env.j_linear_moat
+
+    grid = BehavioralProbeGrid(env=env)
+    vec = grid.compute_behavior_vector(fn_init)
+    assert vec.shape == (512,)
+
+
+def test_phase3_redteam_exploits_defeated() -> None:
+    # 1. Astra Phase-3 P1 #1: stateless float-ACK fingerprinting on CoupledRelayEnv must fail (< 45%)
+    rel = make_env("relay")
+
+    def astra_relay_exploit(obs, mem):
+        a = round(obs["last_acked"], 2)
+        if obs["burst_corr"] > 0.5:
+            return 8.0, 0.37
+        if a == 7.84 or a == 21.56:
+            return 21.0, 0.37
+        if a == 20.58 or a == 20.92 or a == 21.91 or a > 47 or obs["tick"] < 4:
+            return 48.0, 0.0
+        return (22.0, 0.37) if obs["q_local"] > 48 else (48.0, 0.0)
+
+    r_pct = rel.normalize_fitness_pct(rel.evaluate_ground_truth(astra_relay_exploit)["profit_mean"])
+    assert r_pct < 45.0, f"Stateless ACK exploit scored {r_pct:.2f}%"
+
+    # 2. Astra Phase-3 P1 #2: footprint-blind `urgency * fanout` rule on DynamicDAGSchedulerEnv must stall well below oracle (< 70%)
+    sch = make_env("scheduler")
+    astra_sched_exploit = lambda obs, mem: (obs["urgency"] * obs["fanout"] - 1.0, 0.0)
+    s_pct = sch.normalize_fitness_pct(sch.evaluate_ground_truth(astra_sched_exploit)["profit_mean"])
+    assert s_pct < 70.0, f"Footprint-blind scheduler exploit scored {s_pct:.2f}%"
+
+
+def test_phase3_research_harness_end_to_end_and_zero_api_replay(tmp_path) -> None:
+    import asyncio
+    from entropic_exp.research_harness import (
+        EXP_A_ARMS,
+        EXP_B_ARMS,
+        EXP_C_ARMS,
+        EXP_D_ARMS,
+        classify_ast_niche,
+        run_control_harness_trajectory,
+        run_exp_a_trajectory,
+        run_exp_d_trajectory,
+    )
+    from scripts.verify_logged_runs import verify_jsonl_file
+
+    # Check 3-niche MAP-Elites AST classifier
+    n0, _ = classify_ast_niche("def decide(obs, mem):\n    return (1.0, 0.0)\n")
+    n1, _ = classify_ast_niche(
+        "def decide(obs, mem):\n"
+        "    if obs['tick'] > 10:\n        x = 1.0\n"
+        "    elif obs['tick'] > 5:\n        x = 2.0\n"
+        "    else:\n        x = 3.0\n"
+        "    if x > 1.5:\n        return (x, 0.2)\n"
+        "    return (0.5, 0.1)\n"
+    )
+    n2, _ = classify_ast_niche(
+        "def decide(obs, mem):\n"
+        "    s = mem.get('s', 0)\n"
+        "    mem['s'] = s + 1\n"
+        "    return (float(s), 0.2)\n"
+    )
+    assert (n0, n1, n2) == (0, 1, 2)
+
+    class DummyBackend:
+        name = "dummy-mock"
+        supports_exact_temp = True
+
+        def __init__(self) -> None:
+            self.step = 0
+
+        async def generate(self, prompt: str, temperature: float, max_tokens: int) -> str:
+            self.step += 1
+            if max_tokens <= 260 and "STRESS_WORKLOAD" not in prompt:
+                return "[CHAMPION_INVARIANT] Tested threshold.\n[PINNED_ANOMALIES] Storm spike.\n[FALSIFIED_GRAVEYARD] None.\n[NEXT_FALSIFIABLE_BET] Add mem latch."
+            if "STRESS_WORKLOAD" in prompt:
+                return '<STRESS_WORKLOAD>{"elephant_prob": 0.34, "dag_storm_prob": 0.36, "elephant_before_dag": true, "load_scale": 1.08}</STRESS_WORKLOAD>'
+            if "EXPERIMENTS" in prompt:
+                exps = '[{"temp": 8.5, "catalyst": 6.2, "pressure": 8.0, "res_time": 3.0, "stir_rate": 7.5, "ph_delta": -2.1, "batch_age": 7.5}]'
+                return (
+                    f"<EXPERIMENTS>{exps}</EXPERIMENTS>\n"
+                    "```python\ndef decide(obs: dict, mem: dict) -> tuple[float, float]:\n"
+                    f"    return (14.0 + {self.step % 5} * 1.5 * obs['temp'], 8.0)\n```"
+                )
+            return (
+                "Hypothesis: test stateful memory branch.\n"
+                "```python\ndef decide(obs: dict, mem: dict) -> tuple[float, float]:\n"
+                "    c = mem.get('c', 0) + 1\n"
+                "    mem['c'] = c\n"
+                f"    if obs.get('tick', obs.get('temp', 0.0)) > {self.step % 9}:\n"
+                "        return (0.4, 0.25)\n"
+                "    return (0.2, 0.10)\n```"
+            )
+
+    out_file = str(tmp_path / "phase3_mock.jsonl")
+    lock = asyncio.Lock()
+    dummy = DummyBackend()
+
+    async def _run_all() -> None:
+        for a in EXP_A_ARMS:
+            await run_exp_a_trajectory(dummy, dummy, a, seed=1, total_turns=4, compact_every_k=2, log_lock=lock, out_jsonl_path=out_file)
+        for b in EXP_B_ARMS:
+            await run_control_harness_trajectory(dummy, "exp_b_valley_ratchets", "relay", b, seed=1, total_turns=4, compact_every_k=2, log_lock=lock, out_jsonl_path=out_file)
+        for c in EXP_C_ARMS:
+            await run_control_harness_trajectory(dummy, "exp_c_epistemic_memory", "queue", c, seed=1, total_turns=4, compact_every_k=2, log_lock=lock, out_jsonl_path=out_file)
+        for d in EXP_D_ARMS:
+            await run_exp_d_trajectory(dummy, dummy, d, seed=1, total_turns=4, compact_every_k=2, log_lock=lock, out_jsonl_path=out_file)
+
+    asyncio.run(_run_all())
+    rows, valid = verify_jsonl_file(out_file)
+    assert rows == 16 * 4
+    assert valid == 16 * 4
+
+
+

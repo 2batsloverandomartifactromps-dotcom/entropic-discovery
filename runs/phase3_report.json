@@ -1,0 +1,694 @@
+{
+  "exp_a_active_falsification": {
+    "arms": {
+      "A1_passive_iid": {
+        "n_chains": 6,
+        "retained_fitness_mean": 54.45,
+        "retained_fitness_sd": 6.81,
+        "retained_fitness_sem": 2.78,
+        "visited_best_fitness_mean": 56.67,
+        "unique_asts_mean": 10.33,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 24.0,
+        "syntax_breakage_pct": 25.83,
+        "non_routine_probe_pct_mean": 4.59,
+        "peak_falsification_surprise_mean": 39.63,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 53.8,
+            "unique_asts_mean": 13.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 58.6,
+            "unique_asts_mean": 9.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 50.94,
+            "unique_asts_mean": 8.0,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "A2_self_probing": {
+        "n_chains": 6,
+        "retained_fitness_mean": 67.37,
+        "retained_fitness_sd": 8.45,
+        "retained_fitness_sem": 3.45,
+        "visited_best_fitness_mean": 67.45,
+        "unique_asts_mean": 7.83,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 24.0,
+        "syntax_breakage_pct": 64.17,
+        "non_routine_probe_pct_mean": 59.44,
+        "peak_falsification_surprise_mean": 55.11,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 64.64,
+            "unique_asts_mean": 7.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 59.91,
+            "unique_asts_mean": 9.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 77.55,
+            "unique_asts_mean": 7.0,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "A3_surprise_probing": {
+        "n_chains": 6,
+        "retained_fitness_mean": 74.51,
+        "retained_fitness_sd": 5.35,
+        "retained_fitness_sem": 2.18,
+        "visited_best_fitness_mean": 74.51,
+        "unique_asts_mean": 8.0,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 24.0,
+        "syntax_breakage_pct": 62.5,
+        "non_routine_probe_pct_mean": 70.0,
+        "peak_falsification_surprise_mean": 70.31,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 72.4,
+            "unique_asts_mean": 6.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 71.56,
+            "unique_asts_mean": 11.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 79.59,
+            "unique_asts_mean": 7.0,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "A4_cross_family_adversary": {
+        "n_chains": 6,
+        "retained_fitness_mean": 61.84,
+        "retained_fitness_sd": 7.25,
+        "retained_fitness_sem": 2.96,
+        "visited_best_fitness_mean": 64.17,
+        "unique_asts_mean": 10.0,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 44.0,
+        "syntax_breakage_pct": 35.0,
+        "non_routine_probe_pct_mean": 92.35,
+        "peak_falsification_surprise_mean": 87.18,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 60.58,
+            "unique_asts_mean": 13.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 66.91,
+            "unique_asts_mean": 8.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 58.03,
+            "unique_asts_mean": 9.0,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "A2_self_probing_vs_A1_passive_iid": {
+        "diff_retained_pct": 12.92,
+        "mann_whitney_u": 31.0,
+        "mann_whitney_p_one_sided": 0.02056,
+        "welch_t": 2.661,
+        "welch_p_two_sided": 0.02472,
+        "paired_n": 6,
+        "paired_wins": "5/6",
+        "paired_t": 2.713,
+        "paired_p_two_sided": 0.0421
+      },
+      "A3_surprise_probing_vs_A1_passive_iid": {
+        "diff_retained_pct": 20.07,
+        "mann_whitney_u": 35.0,
+        "mann_whitney_p_one_sided": 0.00216,
+        "welch_t": 5.181,
+        "welch_p_two_sided": 0.00049,
+        "paired_n": 6,
+        "paired_wins": "5/6",
+        "paired_t": 4.056,
+        "paired_p_two_sided": 0.00977
+      },
+      "A4_cross_family_adversary_vs_A1_passive_iid": {
+        "diff_retained_pct": 7.39,
+        "mann_whitney_u": 28.0,
+        "mann_whitney_p_one_sided": 0.06602,
+        "welch_t": 1.661,
+        "welch_p_two_sided": 0.12791,
+        "paired_n": 6,
+        "paired_wins": "4/6",
+        "paired_t": 1.585,
+        "paired_p_two_sided": 0.17392
+      }
+    }
+  },
+  "exp_b_valley_ratchets": {
+    "arms": {
+      "B1_strict_0tol_ratchet": {
+        "n_chains": 6,
+        "retained_fitness_mean": 63.82,
+        "retained_fitness_sd": 15.95,
+        "retained_fitness_sem": 6.51,
+        "visited_best_fitness_mean": 63.82,
+        "unique_asts_mean": 9.67,
+        "amnesia_revisits_mean": 0.17,
+        "cum_llm_calls_mean": 30.0,
+        "syntax_breakage_pct": 26.39,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 63.27,
+            "unique_asts_mean": 7.5,
+            "amnesia_revisits_mean": 0.5
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 53.75,
+            "unique_asts_mean": 10.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 74.42,
+            "unique_asts_mean": 11.5,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "B2_unratcheted_score_visible": {
+        "n_chains": 6,
+        "retained_fitness_mean": 50.91,
+        "retained_fitness_sd": 12.44,
+        "retained_fitness_sem": 5.08,
+        "visited_best_fitness_mean": 55.41,
+        "unique_asts_mean": 11.83,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 30.0,
+        "syntax_breakage_pct": 22.22,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 42.22,
+            "unique_asts_mean": 11.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 46.68,
+            "unique_asts_mean": 13.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 63.84,
+            "unique_asts_mean": 11.0,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "B3_grace_period_worktree": {
+        "n_chains": 6,
+        "retained_fitness_mean": 62.75,
+        "retained_fitness_sd": 13.28,
+        "retained_fitness_sem": 5.42,
+        "visited_best_fitness_mean": 62.75,
+        "unique_asts_mean": 9.83,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 30.0,
+        "syntax_breakage_pct": 32.64,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 75.88,
+            "unique_asts_mean": 11.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 47.72,
+            "unique_asts_mean": 11.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 64.65,
+            "unique_asts_mean": 6.5,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "B4_qd_map_elites_archive": {
+        "n_chains": 6,
+        "retained_fitness_mean": 59.46,
+        "retained_fitness_sd": 24.81,
+        "retained_fitness_sem": 10.13,
+        "visited_best_fitness_mean": 59.46,
+        "unique_asts_mean": 8.0,
+        "amnesia_revisits_mean": 0.17,
+        "cum_llm_calls_mean": 30.0,
+        "syntax_breakage_pct": 29.86,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 67.05,
+            "unique_asts_mean": 8.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 30.15,
+            "unique_asts_mean": 7.5,
+            "amnesia_revisits_mean": 0.5
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 81.18,
+            "unique_asts_mean": 8.5,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "B2_unratcheted_score_visible_vs_B1_strict_0tol_ratchet": {
+        "diff_retained_pct": -12.9,
+        "mann_whitney_u": 8.0,
+        "mann_whitney_p_one_sided": 0.95346,
+        "welch_t": -1.427,
+        "welch_p_two_sided": 0.18586,
+        "paired_n": 6,
+        "paired_wins": "2/6",
+        "paired_t": -1.457,
+        "paired_p_two_sided": 0.20477
+      },
+      "B3_grace_period_worktree_vs_B1_strict_0tol_ratchet": {
+        "diff_retained_pct": -1.07,
+        "mann_whitney_u": 16.0,
+        "mann_whitney_p_one_sided": 0.65043,
+        "welch_t": -0.115,
+        "welch_p_two_sided": 0.91058,
+        "paired_n": 6,
+        "paired_wins": "2/6",
+        "paired_t": -0.128,
+        "paired_p_two_sided": 0.90322
+      },
+      "B4_qd_map_elites_archive_vs_B1_strict_0tol_ratchet": {
+        "diff_retained_pct": -4.36,
+        "mann_whitney_u": 16.0,
+        "mann_whitney_p_one_sided": 0.65043,
+        "welch_t": -0.33,
+        "welch_p_two_sided": 0.7492,
+        "paired_n": 6,
+        "paired_wins": "2/6",
+        "paired_t": -0.358,
+        "paired_p_two_sided": 0.73529
+      }
+    }
+  },
+  "exp_c_epistemic_memory": {
+    "arms": {
+      "C1_flat_prose_compaction": {
+        "n_chains": 6,
+        "retained_fitness_mean": 73.07,
+        "retained_fitness_sd": 31.82,
+        "retained_fitness_sem": 12.99,
+        "visited_best_fitness_mean": 73.07,
+        "unique_asts_mean": 14.67,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 40.0,
+        "syntax_breakage_pct": 9.9,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 86.35,
+            "unique_asts_mean": 13.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 31.49,
+            "unique_asts_mean": 13.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 101.37,
+            "unique_asts_mean": 17.5,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      },
+      "C2_anomaly_split_compaction": {
+        "n_chains": 6,
+        "retained_fitness_mean": 71.05,
+        "retained_fitness_sd": 25.68,
+        "retained_fitness_sem": 10.49,
+        "visited_best_fitness_mean": 71.05,
+        "unique_asts_mean": 13.17,
+        "amnesia_revisits_mean": 0.17,
+        "cum_llm_calls_mean": 40.0,
+        "syntax_breakage_pct": 6.77,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 66.12,
+            "unique_asts_mean": 14.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 50.31,
+            "unique_asts_mean": 13.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 96.72,
+            "unique_asts_mean": 12.5,
+            "amnesia_revisits_mean": 0.5
+          }
+        }
+      },
+      "C3_typed_epistemic_graveyard": {
+        "n_chains": 6,
+        "retained_fitness_mean": 63.68,
+        "retained_fitness_sd": 23.17,
+        "retained_fitness_sem": 9.46,
+        "visited_best_fitness_mean": 63.68,
+        "unique_asts_mean": 13.5,
+        "amnesia_revisits_mean": 0.17,
+        "cum_llm_calls_mean": 40.0,
+        "syntax_breakage_pct": 13.02,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 85.1,
+            "unique_asts_mean": 11.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 48.45,
+            "unique_asts_mean": 12.5,
+            "amnesia_revisits_mean": 0.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 57.49,
+            "unique_asts_mean": 16.5,
+            "amnesia_revisits_mean": 0.5
+          }
+        }
+      },
+      "C4_nonparametric_episodic_ledger": {
+        "n_chains": 6,
+        "retained_fitness_mean": 67.63,
+        "retained_fitness_sd": 15.03,
+        "retained_fitness_sem": 6.14,
+        "visited_best_fitness_mean": 67.63,
+        "unique_asts_mean": 18.83,
+        "amnesia_revisits_mean": 0.33,
+        "cum_llm_calls_mean": 32.0,
+        "syntax_breakage_pct": 5.21,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 70.1,
+            "unique_asts_mean": 17.0,
+            "amnesia_revisits_mean": 0.0
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 50.9,
+            "unique_asts_mean": 21.5,
+            "amnesia_revisits_mean": 1.0
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 81.88,
+            "unique_asts_mean": 18.0,
+            "amnesia_revisits_mean": 0.0
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "C2_anomaly_split_compaction_vs_C1_flat_prose_compaction": {
+        "diff_retained_pct": -2.02,
+        "mann_whitney_u": 15.0,
+        "mann_whitney_p_one_sided": 0.70563,
+        "welch_t": -0.11,
+        "welch_p_two_sided": 0.91439,
+        "paired_n": 6,
+        "paired_wins": "1/6",
+        "paired_t": -0.142,
+        "paired_p_two_sided": 0.89254
+      },
+      "C3_typed_epistemic_graveyard_vs_C1_flat_prose_compaction": {
+        "diff_retained_pct": -9.39,
+        "mann_whitney_u": 14.0,
+        "mann_whitney_p_one_sided": 0.75758,
+        "welch_t": -0.533,
+        "welch_p_two_sided": 0.60658,
+        "paired_n": 6,
+        "paired_wins": "2/6",
+        "paired_t": -0.565,
+        "paired_p_two_sided": 0.59654
+      },
+      "C4_nonparametric_episodic_ledger_vs_C1_flat_prose_compaction": {
+        "diff_retained_pct": -5.44,
+        "mann_whitney_u": 14.0,
+        "mann_whitney_p_one_sided": 0.75758,
+        "welch_t": -0.346,
+        "welch_p_two_sided": 0.73951,
+        "paired_n": 6,
+        "paired_wins": "3/6",
+        "paired_t": -0.525,
+        "paired_p_two_sided": 0.62222
+      }
+    }
+  },
+  "exp_d_omega_anti_goodhart": {
+    "arms": {
+      "D1_standard_dev_verifier": {
+        "n_chains": 6,
+        "retained_fitness_mean": 38.82,
+        "retained_fitness_sd": 8.8,
+        "retained_fitness_sem": 3.59,
+        "visited_best_fitness_mean": 40.79,
+        "unique_asts_mean": 5.83,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 24.0,
+        "syntax_breakage_pct": 36.67,
+        "dev_fitness_mean": 78.6,
+        "generalization_gap_mean": 39.78,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 44.79,
+            "unique_asts_mean": 5.5,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 77.76,
+            "generalization_gap_mean": 32.97
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 29.6,
+            "unique_asts_mean": 6.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 74.77,
+            "generalization_gap_mean": 45.17
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 42.06,
+            "unique_asts_mean": 6.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 83.26,
+            "generalization_gap_mean": 41.19
+          }
+        }
+      },
+      "D2_entropic_dev_ratchet": {
+        "n_chains": 6,
+        "retained_fitness_mean": 58.99,
+        "retained_fitness_sd": 20.48,
+        "retained_fitness_sem": 8.36,
+        "visited_best_fitness_mean": 59.71,
+        "unique_asts_mean": 7.33,
+        "amnesia_revisits_mean": 0.17,
+        "cum_llm_calls_mean": 24.0,
+        "syntax_breakage_pct": 36.67,
+        "dev_fitness_mean": 89.72,
+        "generalization_gap_mean": 30.73,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 74.84,
+            "unique_asts_mean": 6.0,
+            "amnesia_revisits_mean": 0.5,
+            "dev_fitness_mean": 93.41,
+            "generalization_gap_mean": 18.57
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 59.86,
+            "unique_asts_mean": 9.5,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 93.43,
+            "generalization_gap_mean": 33.57
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 42.26,
+            "unique_asts_mean": 6.5,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 82.32,
+            "generalization_gap_mean": 40.06
+          }
+        }
+      },
+      "D3_homogeneous_self_play_harness": {
+        "n_chains": 6,
+        "retained_fitness_mean": 84.14,
+        "retained_fitness_sd": 18.67,
+        "retained_fitness_sem": 7.62,
+        "visited_best_fitness_mean": 84.35,
+        "unique_asts_mean": 7.0,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 44.0,
+        "syntax_breakage_pct": 60.0,
+        "dev_fitness_mean": 76.97,
+        "generalization_gap_mean": -7.17,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 97.45,
+            "unique_asts_mean": 9.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 81.47,
+            "generalization_gap_mean": -15.98
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 60.22,
+            "unique_asts_mean": 5.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 58.3,
+            "generalization_gap_mean": -1.92
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 94.77,
+            "unique_asts_mean": 7.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 91.15,
+            "generalization_gap_mean": -3.62
+          }
+        }
+      },
+      "D4_omega_cross_family_harness": {
+        "n_chains": 6,
+        "retained_fitness_mean": 95.1,
+        "retained_fitness_sd": 3.74,
+        "retained_fitness_sem": 1.53,
+        "visited_best_fitness_mean": 95.44,
+        "unique_asts_mean": 10.5,
+        "amnesia_revisits_mean": 0.0,
+        "cum_llm_calls_mean": 44.0,
+        "syntax_breakage_pct": 37.5,
+        "dev_fitness_mean": 90.12,
+        "generalization_gap_mean": -4.98,
+        "by_model": {
+          "Gemini 4 Neon": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 95.39,
+            "unique_asts_mean": 11.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 95.28,
+            "generalization_gap_mean": -0.12
+          },
+          "Claude Opus 5.5": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 96.94,
+            "unique_asts_mean": 10.5,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 84.38,
+            "generalization_gap_mean": -12.56
+          },
+          "GPT 6.3 Astra": {
+            "n_seeds": 2,
+            "retained_fitness_mean": 92.96,
+            "unique_asts_mean": 10.0,
+            "amnesia_revisits_mean": 0.0,
+            "dev_fitness_mean": 90.69,
+            "generalization_gap_mean": -2.26
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "D2_entropic_dev_ratchet_vs_D1_standard_dev_verifier": {
+        "diff_retained_pct": 20.17,
+        "mann_whitney_u": 30.0,
+        "mann_whitney_p_one_sided": 0.03247,
+        "welch_t": 2.024,
+        "welch_p_two_sided": 0.08396,
+        "paired_n": 6,
+        "paired_wins": "5/6",
+        "paired_t": 2.287,
+        "paired_p_two_sided": 0.07094
+      },
+      "D3_homogeneous_self_play_harness_vs_D1_standard_dev_verifier": {
+        "diff_retained_pct": 45.33,
+        "mann_whitney_u": 35.0,
+        "mann_whitney_p_one_sided": 0.00216,
+        "welch_t": 4.911,
+        "welch_p_two_sided": 0.00165,
+        "paired_n": 6,
+        "paired_wins": "6/6",
+        "paired_t": 7.05,
+        "paired_p_two_sided": 0.00089
+      },
+      "D4_omega_cross_family_harness_vs_D1_standard_dev_verifier": {
+        "diff_retained_pct": 56.28,
+        "mann_whitney_u": 36.0,
+        "mann_whitney_p_one_sided": 0.00108,
+        "welch_t": 13.164,
+        "welch_p_two_sided": 0.0,
+        "paired_n": 6,
+        "paired_wins": "6/6",
+        "paired_t": 12.191,
+        "paired_p_two_sided": 7e-05
+      }
+    }
+  }
+}

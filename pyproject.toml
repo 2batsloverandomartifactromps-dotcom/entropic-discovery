@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "entropic-discovery"
-version = "0.2.0"
-description = "Empirical evaluation of exogenous world entropy vs. internal logit noise and incentive ratchets under compacting agent memory across three hidden-physics control domains."
+version = "0.3.0"
+description = "Empirical study of exogenous world entropy, logit noise, incentive ratchets, and open-ended autonomous research harnesses across six hidden-physics and CS discovery benchmarks."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"

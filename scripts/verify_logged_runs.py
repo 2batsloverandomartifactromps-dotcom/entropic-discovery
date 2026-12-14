@@ -94,6 +94,7 @@ def main() -> None:
     paths = sorted(
         glob.glob(os.path.join(args.runs_dir, "*.jsonl"))
         + glob.glob(os.path.join(args.runs_dir, "extended", "*.jsonl"))
+        + glob.glob(os.path.join(args.runs_dir, "phase3", "*.jsonl"))
     )
     if not paths:
         raise SystemExit(f"No JSONL files found under {args.runs_dir}")
